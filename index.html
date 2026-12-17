@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com; frame-src https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06080F">
+  <title>GBZ Admin — Owner Console</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080F'/%3E%3Cpath d='M43 22A15 15 0 1 0 47 32H34' fill='none' stroke='%2300E5FF' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main id="gate" class="gate">
+    <div class="gate-card glass">
+      <div class="brand-mark" aria-hidden="true">G</div>
+      <h1>GBZ Admin</h1>
+      <p class="muted">Owner console — Ghassan Bin Zia only</p>
+      <p id="gate-msg" class="gate-msg" role="alert"></p>
+      <div id="g-extra"></div>
+      <button type="button" id="g-google" class="btn btn-primary btn-block">Sign in with Google</button>
+      <div class="divider"><span>or email</span></div>
+      <form id="g-form" class="form">
+        <input id="g-email" type="email" autocomplete="username" placeholder="Owner email" required aria-label="Email">
+        <input id="g-pass" type="password" autocomplete="current-password" placeholder="Password" required aria-label="Password">
+        <button type="submit" class="btn btn-ghost btn-block">Sign in with email</button>
+        <button type="button" id="g-reset" class="linklike">Forgot password?</button>
+      </form>
+    </div>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside class="side glass">
+      <div class="side-brand"><span class="brand-mark sm" aria-hidden="true">G</span><div><strong>GBZ Admin</strong><small>Owner Console</small></div></div>
+      <nav id="nav" aria-label="Admin sections">
+        <button type="button" data-sec="dashboard" class="active">Dashboard</button>
+        <button type="button" data-sec="listings">Listings</button>
+        <button type="button" data-sec="moderation">Community <span class="nav-badge" id="nb-comments" hidden>0</span></button>
+        <button type="button" data-sec="reports">Reports <span class="nav-badge" id="nb-reports" hidden>0</span></button>
+        <button type="button" data-sec="settings">Settings &amp; SEO</button>
+      </nav>
+      <div class="side-foot">
+        <div class="live-pill"><span class="dot"></span> Realtime</div>
+        <p id="who" class="muted small"></p>
+        <button type="button" id="signout" class="btn btn-ghost btn-block btn-sm">Sign out</button>
+      </div>
+    </aside>
+    <section class="main">
+      <header class="top"><h1 id="sec-title">Dashboard</h1></header>
+      <div id="content"></div>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
